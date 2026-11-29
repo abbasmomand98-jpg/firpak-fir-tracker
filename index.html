@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIRPak — Police FIR Tracker &amp; Complaint Helper (UX Concept)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">F</span> FIRPak</div>
+  <p class="tagline">Your FIR, on record. Tracked until it's resolved. — Police FIR tracker &amp; complaint helper for Pakistan</p>
+  <p class="sample-note">SAMPLE DATA — every FIR number, station, distance, date and recovery figure shown here is invented for this UX concept demo. These are NOT real cases and no real officer is named — all SHO names are samples. Filing an FIR is free by law (Section 154 CrPC). The only phone number anywhere in this project is 15, the police emergency number.</p>
+</header>
+
+<nav class="tabs" aria-label="FIRPak sections">
+  <button id="tab-tracker" class="tab-btn active" data-tab="tracker">FIR Tracker</button>
+  <button id="tab-thanas" class="tab-btn" data-tab="thanas">Thana Finder</button>
+  <button id="tab-complaint" class="tab-btn" data-tab="complaint">File a Complaint</button>
+  <button id="tab-rights" class="tab-btn" data-tab="rights">Rights + Spotter</button>
+</nav>
+
+<main>
+  <!-- FIR tracker -->
+  <section class="card" id="section-tracker">
+    <p class="eyebrow">FIR TRACKER — 29 NOV 2026 · BY NUMBER</p>
+    <h2>Your FIR, on record. Tracked until it's resolved.</h2>
+    <p class="hint">In Pakistan, the second ordeal after a crime starts at the thana. Your phone is snatched on a foggy December evening, your bike is stolen, your home is burgled — and then the FIR is written in legal Urdu you cannot read, no copy is given to you, no tracking number exists, the officer asks for "chai pani" to register it, and the case simply vanishes. Nobody calls back. Nobody tells you what stage it is at. Ahmed Raza, 29, Lahore, had his phone snatched at gunpoint near Liberty Market; three weeks later he still has no call, no copy, no FIR number. Type the number and see the whole case.</p>
+    <div class="verify-row">
+      <label>FIR number
+        <input id="fir-search" type="text" value="FIR-2026-4812" placeholder="Try: FIR-2026-4812">
+      </label>
+      <button id="fir-btn">Track my FIR</button>
+    </div>
+    <p class="hint">Try a sample FIR:</p>
+    <div class="verify-row">
+      <button id="sample-fir-1" class="secondary">FIR-2026-4812 · Gulberg, Lahore</button>
+      <button id="sample-fir-2" class="secondary">FIR-2026-077 · Model Town, Lahore</button>
+      <button id="sample-fir-3" class="secondary">FIR-2026-310 · Saddar, Karachi</button>
+    </div>
+    <div id="fir-result"></div>
+    <h3>Case timeline — every stage, in order</h3>
+    <div id="fir-timeline"></div>
+    <p id="fir-summary"></p>
+  </section>
+
+  <!-- Thana finder -->
+  <section class="card" id="section-thanas" style="display:none">
+    <p class="eyebrow">THANA FINDER — 8 STATIONS · 7 CITIES · 24-HOUR DESK</p>
+    <h2>Find your thana. Before you go.</h2>
+    <p class="hint">Every thana has a 24-hour desk, so you can go any time, day or night. December fog and long nights mean street crime peaks after dark — know which thana to go to before you leave home, and walk in knowing your rights. Distances are sample distances from Gulberg, Lahore; all SHO names are samples.</p>
+    <div class="verify-row">
+      <label>Search thanas
+        <input id="thana-search" type="text" value="" placeholder="Try: Gulberg, Saddar, Cantt">
+      </label>
+      <label>City
+        <select id="thana-city">
+          <option value="all">All cities</option>
+          <option value="Lahore">Lahore</option>
+          <option value="Karachi">Karachi</option>
+          <option value="Islamabad">Islamabad</option>
+          <option value="Peshawar">Peshawar</option>
+          <option value="Rawalpindi">Rawalpindi</option>
+          <option value="Faisalabad">Faisalabad</option>
+          <option value="Multan">Multan</option>
+        </select>
+      </label>
+    </div>
+    <div id="nearest-thana"></div>
+    <div id="thana-list"></div>
+    <p id="thana-summary"></p>
+  </section>
+
+  <!-- File a complaint -->
+  <section class="card" id="section-complaint" style="display:none">
+    <p class="eyebrow">FILE A COMPLAINT — FREE, BY LAW · SECTION 154 CrPC</p>
+    <h2>File a complaint. Get a reference.</h2>
+    <p class="hint">Pick what happened, add your name and city, and FIRPak mints a reference like FIR-2026-5941, saved on this device — no account, no phone number. Show the reference at the thana, and track it in the Tracker tab with the same number. Filing an FIR is free by law: the police must register it for a cognizable offence and must give you a free copy. No fee, ever.</p>
+    <h3>What happened? — pick a category</h3>
+    <div class="verify-row">
+      <button id="cat-mobile" class="cat-btn chosen">Mobile snatching</button>
+      <button id="cat-bike" class="cat-btn">Bike theft</button>
+      <button id="cat-burglary" class="cat-btn">House burglary</button>
+      <button id="cat-harassment" class="cat-btn">Harassment</button>
+      <button id="cat-fraud" class="cat-btn">Fraud</button>
+      <button id="cat-other" class="cat-btn">Other</button>
+    </div>
+    <div class="verify-row">
+      <label>Your name
+        <input id="complaint-name" type="text" value="" placeholder="e.g. Ahmed Raza">
+      </label>
+      <label>City — where it happened
+        <select id="complaint-city">
+          <option value="">Choose a city</option>
+          <option value="Lahore">Lahore</option>
+          <option value="Karachi">Karachi</option>
+          <option value="Islamabad">Islamabad</option>
+          <option value="Peshawar">Peshawar</option>
+          <option value="Rawalpindi">Rawalpindi</option>
+          <option value="Faisalabad">Faisalabad</option>
+          <option value="Multan">Multan</option>
+        </select>
+      </label>
+    </div>
+    <div class="verify-row">
+      <label>What happened — in one or two lines (optional)
+        <textarea id="complaint-detail" rows="3" placeholder="e.g. Phone snatched at gunpoint near Liberty Market on a foggy evening."></textarea>
+      </label>
+    </div>
+    <div class="verify-row">
+      <button id="complaint-btn">File complaint — it's free</button>
+    </div>
+    <div id="complaint-result"></div>
+    <h3>What happens next</h3>
+    <div id="next-steps"></div>
+    <h3>Your complaints on this device</h3>
+    <div id="complaint-list"></div>
+  </section>
+
+  <!-- Rights + spotter -->
+  <section class="card" id="section-rights" style="display:none">
+    <p class="eyebrow">RIGHTS + SPOTTER — KNOW THEM BEFORE YOU WALK IN</p>
+    <h2>Know your rights. Spot the bribe.</h2>
+    <p class="hint">Five rights, Section 154 CrPC: the FIR is free, you get a free copy, the police must register it, you can track it, and no one may ask for "chai pani" — that is a bribe. Then test yourself on the three flags every complainant should know.</p>
+    <h3>Know your rights — 5 rights</h3>
+    <div id="rights-list"></div>
+    <h3>Bribe spotter — illegal, scam or safe?</h3>
+    <p class="hint">Four things that can happen at a thana. Call each one illegal / a scam or safe, then check your score. 4 of 4 right means you can spot a bribe.</p>
+    <div id="spotter-list"></div>
+    <div class="verify-row">
+      <button id="spotter-btn">Check my score</button>
+    </div>
+    <div id="spotter-result"></div>
+    <h3>All 3 red flags</h3>
+    <div id="red-flags-list"></div>
+    <p class="hint">Safe habit: ask for the FIR number, demand your free copy, and never pay anyone — registration is free, the copy is free, and touts are not police.</p>
+    <h3>Recovery — sample</h3>
+    <div id="recovery-box"></div>
+    <h3>In danger right now?</h3>
+    <div id="emergency-box"></div>
+  </section>
+
+  <button id="reset-demo" class="secondary">Reset demo data</button>
+</main>
+
+<footer>
+  <p>FIRPak is an unofficial UX concept by Muhammad Abbas Khan — not a police service, not a legal authority and not affiliated with any police station or officer named here. All FIR numbers, stations, distances, dates and recovery figures are sample data.</p>
+  <p>Available for new projects: abbasmomand98@gmail.com</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
